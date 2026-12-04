@@ -1,0 +1,25 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: crediya-autenticacion
+  r2dbc:
+    url: r2dbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:crediya_auth}
+    username: ${DB_USER:crediya}
+    password: ${DB_PASSWORD:crediya}
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql
+
+logging:
+  level:
+    root: INFO
+    co.com.crediya: DEBUG
+  pattern:
+    level: "%5p [${spring.application.name},%X{traceId:-}]"
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
